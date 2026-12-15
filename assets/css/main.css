@@ -89,7 +89,7 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  --page-max: 1120px;
+  --page-max: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
   --radius: 4px;
   --radius-sm: 2px;
@@ -118,7 +118,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.site-main { flex: 1 0 auto; }
+.site-main { 
+  flex: 1 0 auto; 
+}
 
 img { max-width: 100%; height: auto; }
 
@@ -642,8 +644,16 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 
 /* reading pages */
-.page-wrap { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: var(--space-8); }
-.read { max-width: 42rem; }
+.page-wrap { 
+  max-width: none;
+  padding-top: clamp(2rem, 4vw, 3rem); 
+  padding-bottom: var(--space-8); 
+  display: flex;
+  justify-content: center;
+}
+.read { 
+  max-width: 55rem; 
+}
 .read .prose { max-width: none; }
 
 .page-head {
