@@ -1,0 +1,24 @@
+{{- $current := . -}}
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
+      <img class="brand-mark" src="{{ "logo.png" | relURL }}" alt="" width="680" height="894">
+      <span class="brand-name">ilugc<span class="brand-tld">.in</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      {{- range site.Menus.main -}}
+        {{- $url := .URL -}}
+        {{- with .PageRef -}}
+          {{- with site.GetPage . -}}{{- $url = .RelPermalink -}}{{- end -}}
+        {{- end -}}
+        {{- $active := or (eq $current.RelPermalink $url) (and (eq .Name "posts") (eq $current.Section "posts")) -}}
+        <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end -}}
+    </nav>
+    <div class="status" aria-label="Local time in Chennai">
+      <span class="status-key">chennai</span>
+      <span class="status-sep" aria-hidden="true">/</span>
+      <span class="val"><time id="clock">--:--:--</time> IST</span>
+    </div>
+  </div>
+</header>

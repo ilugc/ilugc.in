@@ -1,0 +1,17 @@
+{{- $alt := .Text | plainify -}}
+{{- $src := .Destination | string -}}
+{{- $isExternal := or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "data:") (hasPrefix $src "blob:") -}}
+{{- $url := $src -}}
+{{- $dims := false -}}
+{{- if not $isExternal -}}
+  {{- $path := $src -}}
+  {{- if hasPrefix $path "./" -}}{{- $path = strings.TrimPrefix "./" $path -}}{{- end -}}
+  {{- $path = strings.TrimPrefix "/" $path -}}
+  {{- with .Page.Resources.GetMatch $path -}}
+    {{- $url = .RelPermalink -}}
+  {{- else -}}
+    {{- $url = $path | relURL -}}
+    {{- with index hugo.Data.images $path -}}{{- $dims = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $url | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $dims }} width="{{ .width }}" height="{{ .height }}"{{ end }} loading="lazy" decoding="async">

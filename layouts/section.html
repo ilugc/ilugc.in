@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="wrap page-wrap">
+  <header class="page-head">
+    <p class="cmdline"><span class="ps1" aria-hidden="true">$</span> ls -lt ~/posts</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="page-sub">{{ . }}</div>
+    {{- else }}
+    <p class="page-sub">{{ with .Description }}{{ . }}{{ else }}Meets, minutes, announcements, and writing from the group.{{ end }}</p>
+    {{- end }}
+  </header>
+
+  {{- $paginator := .Paginator -}}
+  {{- $pages := $paginator.Pages -}}
+  {{- if $pages }}
+  <div class="archive-list">
+    {{- range $pages -}}
+      {{ partial "post-row.html" . }}
+    {{- end -}}
+  </div>
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="pager" aria-label="Pagination">
+    {{- if $paginator.HasPrev -}}<a href="{{ $paginator.Prev.URL }}">← newer</a>{{- else -}}<span class="spacer"></span>{{- end -}}
+    <span class="count">page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext -}}<a href="{{ $paginator.Next.URL }}">older →</a>{{- else -}}<span class="spacer"></span>{{- end -}}
+  </nav>
+  {{- end }}
+  {{- else }}
+  <p class="empty-note">No posts yet.</p>
+  {{- end }}
+</div>
+{{ end }}

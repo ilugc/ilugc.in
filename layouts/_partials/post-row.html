@@ -1,0 +1,10 @@
+<article class="archive-item">
+  <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <div>
+    <h2 class="archive-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- with .Summary }}
+    <p class="archive-excerpt">{{ . | plainify | htmlUnescape | replaceRE "\\s+" " " | truncate 220 }}</p>
+    {{- end }}
+    <p class="archive-meta">{{ partial "author.html" . }}, {{ .ReadingTime }} min read</p>
+  </div>
+</article>
