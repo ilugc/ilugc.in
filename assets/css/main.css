@@ -180,17 +180,21 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   z-index: 50;
   background: var(--bg);
   border-bottom: 1px dashed var(--line-strong);
+  padding: 0.6rem;
 }
 .topbar-in {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
+  margin: 0 150px 0 150px;
   gap: var(--space-2) var(--space-5);
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
   font-family: var(--font-mono);
-  font-size: var(--text-ui-sm);
+  font-size: 1rem;
 }
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -207,10 +211,11 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .mainnav {
   display: flex;
   align-items: center;
+  margin-left: auto;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-5);
-  flex: 1;
 }
+
 .nav-link {
   padding: var(--space-1) 0;
   color: var(--ink-dim);

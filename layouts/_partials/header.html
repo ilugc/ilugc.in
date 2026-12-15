@@ -1,6 +1,6 @@
 {{- $current := . -}}
 <header class="topbar">
-  <div class="wrap topbar-in">
+  <div class="topbar-in">
     <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
       <img class="brand-mark" src="{{ "logo.png" | relURL }}" alt="" width="680" height="894">
       <span class="brand-name">ilugc<span class="brand-tld">.in</span></span>
@@ -15,10 +15,5 @@
         <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end -}}
     </nav>
-    <div class="status" aria-label="Local time in Chennai">
-      <span class="status-key">chennai</span>
-      <span class="status-sep" aria-hidden="true">/</span>
-      <span class="val"><time id="clock">--:--:--</time> IST</span>
-    </div>
   </div>
 </header>
