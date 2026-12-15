@@ -228,6 +228,8 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 
 .mobile-menu-btn { 
   display: none; 
+  background: transparent;
+  border: none;
 }
 
 .mobile-menu-btn svg { 
