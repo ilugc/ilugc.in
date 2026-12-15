@@ -695,7 +695,9 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   padding-top: clamp(2rem, 4vw, 3rem); 
   padding-bottom: var(--space-8); 
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
 }
 .read { 
   max-width: 55rem; 
@@ -706,7 +708,11 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   padding-bottom: var(--space-5);
   margin-bottom: var(--space-6);
   border-bottom: 1px dashed var(--line-strong);
+  align-self: center; 
+  width: 100%;
+  max-width: 900px;
 }
+
 .page-title {
   margin: 0 0 var(--space-3);
   font-family: var(--font-read);
@@ -719,7 +725,14 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 .page-sub { max-width: 60ch; margin: 0; font-size: var(--text-body); line-height: 1.65; color: var(--ink-soft); }
 
-.archive-list { list-style: none; margin: 0; padding: 0; }
+.archive-list { 
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 900px;
+}
+
 .archive-item {
   display: grid;
   grid-template-columns: 104px minmax(0, 1fr);
