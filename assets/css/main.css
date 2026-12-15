@@ -701,6 +701,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 .read { 
   max-width: 55rem; 
+  width: 100%;
 }
 .read .prose { max-width: none; }
 
@@ -917,7 +918,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   overflow-wrap: anywhere;
 }
 .prose pre {
-  margin: 1.6em 0;
+  margin: 1.6em 1.6em;
   padding: var(--space-4) var(--space-5);
   background: var(--bg-inset);
   border: 1px solid var(--line);
@@ -938,9 +939,12 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   overflow-wrap: normal;
   white-space: pre;
 }
-.prose .highlight { margin: 1.6em 0; }
+.prose .highlight { margin-block: 1.5em; }
 .prose .highlight pre { margin: 0; }
-.prose .highlight .chroma { background: transparent !important; color: var(--ink-soft); padding: 0; }
+.prose .highlight .chroma {
+  color: var(--ink-soft);
+  padding: var(--space-4) var(--space-5); 
+}
 .prose .chroma .lnt { color: var(--ink-faint); }
 .prose table {
   display: block;
