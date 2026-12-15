@@ -650,7 +650,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .ascii-box {
   margin: 0 0 var(--space-4);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: clamp(0.5rem, calc((100vw - 2 * var(--gutter)) / 34), 0.8125rem);
   line-height: 1.45;
   color: var(--ink-dim);
   white-space: pre;
@@ -1047,8 +1047,28 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   .hero-intro { max-width: 42rem; }
   .terminal { max-width: 42rem; }
   .meet { grid-template-columns: 1fr; gap: var(--space-5); }
-  .footer-in { grid-template-columns: 1fr; }
-  .footer-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+
+  .footer-in { 
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .footer-in > div { 
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links { 
+    flex-direction: row; 
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: var(--space-2) var(--space-5); 
+  }
+
+  .footer-base { 
+    justify-content: center;
+  }
 }
 
 @media (max-width: 720px) {
