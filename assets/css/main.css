@@ -176,7 +176,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 
 /* top bar */
 .topbar {
-  position: sticky;
+  position: relative;
   top: 0;
   z-index: 50;
   background: var(--bg);
