@@ -1106,7 +1106,30 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   }
 
   .mobile-menu-btn { 
-    display: block;
+    display: grid;     
+    place-items: center;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  .mobile-menu-btn svg {
+    grid-area: 1 / 1;     
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .mobile-menu-btn .icon-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  .mobile-menu-btn.open .icon-menu {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  .mobile-menu-btn.open .icon-close {
+    opacity: 1;
+    transform: none;
   }
 
   .channels { grid-template-columns: 1fr; }
