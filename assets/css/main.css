@@ -1116,6 +1116,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 
   .footer-base { 
     justify-content: center;
+    text-align: center;
   }
 }
 
