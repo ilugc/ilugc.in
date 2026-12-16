@@ -3,6 +3,14 @@
    Warm terminal interface for a community archive.
    Fonts: Azeret Mono (SIL OFL) + Literata (SIL OFL), self-hosted.
    ────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+}
+
 
 @font-face {
   font-family: "Azeret Mono";
@@ -68,7 +76,7 @@
   --selection: oklch(0.34 0.06 70);
 
   --font-mono: "Azeret Mono", ui-monospace, "SFMono-Regular", "Liberation Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --font-read: "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-read:  "JetBrains Mono", monospace;
 
   --text-label: 0.875rem;
   --text-ui-sm: 0.9375rem;
