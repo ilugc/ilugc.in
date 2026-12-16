@@ -33,7 +33,7 @@
     body.className = 'out-body';
     body.textContent = lines.join('\n');
     block.append(head, body);
-    out.append(block);
+    out.replaceChildren(block);
     out.scrollTo({
       top: out.scrollHeight,
       behavior: reduceMotion ? 'auto' : 'smooth',
@@ -86,21 +86,7 @@
       'clear   clear this output',
     ],
     about: [
-      'Indian Linux Users\' Group, Chennai, started 1997.',
-      'One of the oldest Linux users groups in India.',
-      'Free/Libre/Open Source Software and software freedom.',
-      'No formal membership. Anyone interested is welcome.',
-    ],
-    meet: [
-      'every 2nd Saturday, 15:00 IST',
-      'Room No. 3, Aerospace Engineering, IIT Madras',
-      'Guests welcome. No membership needed.',
-    ],
-    chat: [
-      'irc      #ilugc @ irc.libera.chat',
-      'matrix   #ilugc @ matrix.org',
-      'mailing  freelists.org/list/ilugc',
-      'meetup   meetup.com/ilug-c',
+      'Indian Linux Users\' Group, Chennai, started in 1997. One of the oldest Linux users groups in India. We conduct meetings on second Saturday of every month at IIT.',
     ],
   };
 
@@ -114,13 +100,10 @@
     if (cmd === 'help') {
       echo(cmd, answers.help);
     } else if (cmd === 'meet') {
-      echo(cmd, answers.meet);
       jump('#meet');
     } else if (cmd === 'posts' || cmd === 'ls') {
-      echo(cmd, ['→ ~/posts, scrolling to the six most recent']);
       jump('#posts');
     } else if (cmd === 'chat' || cmd === 'channels') {
-      echo(cmd, answers.chat);
       jump('#channels');
     } else if (cmd === 'about' || cmd === 'whoami') {
       echo(cmd, answers.about);
