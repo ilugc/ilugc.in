@@ -34,23 +34,46 @@
     body.textContent = lines.join('\n');
     block.append(head, body);
     out.append(block);
-    out.scrollTop = out.scrollHeight;
+    out.scrollTo({
+      top: out.scrollHeight,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
   };
 
   let highlightTimer;
-  const jump = (selector) => {
-    const section = document.querySelector(selector);
-    section.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth',
-      block: 'start',
-    });
-    const body = section.querySelector('.section-body');
-    if (!body) return;
+  let scrollFallbackTimer;
+  let jumpGeneration = 0;
+
+  const flashTarget = (body) => {
     clearTimeout(highlightTimer);
     body.classList.remove('is-target');
     void body.offsetWidth;
     body.classList.add('is-target');
-    highlightTimer = setTimeout(() => body.classList.remove('is-target'), 1700);
+    highlightTimer = setTimeout(() => body.classList.remove('is-target'), 2500);
+  };
+
+  const jump = (selector) => {
+    const section = document.querySelector(selector);
+    const body = section.querySelector('.section-body');
+    if (!body) return;
+    const generation = ++jumpGeneration;
+    clearTimeout(scrollFallbackTimer);
+    section.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    if (reduceMotion) {
+      flashTarget(body);
+      return;
+    }
+    const finish = () => {
+      if (generation !== jumpGeneration) return;
+      window.removeEventListener('scrollend', finish);
+      clearTimeout(scrollFallbackTimer);
+      flashTarget(body);
+    };
+    window.addEventListener('scrollend', finish, { once: true });
+    scrollFallbackTimer = setTimeout(finish, 900);
   };
 
   const answers = {
