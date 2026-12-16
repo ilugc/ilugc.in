@@ -517,7 +517,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   outline: 1px dashed transparent;
   outline-offset: 10px;
 }
-.section-body.is-target { animation: target-highlight 2400ms var(--ease-in-out); }
 
 .meet {
   display: grid;
@@ -1057,24 +1056,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes target-highlight {
-  0% {
-    background-color: transparent;
-    outline-color: transparent;
-  }
-  12% {
-    background-color: color-mix(in oklab, var(--amber) 10%, transparent);
-    outline-color: color-mix(in oklab, var(--amber) 85%, transparent);
-  }
-  65% {
-    background-color: color-mix(in oklab, var(--amber) 8%, transparent);
-    outline-color: color-mix(in oklab, var(--amber) 70%, transparent);
-  }
-  100% {
-    background-color: transparent;
-    outline-color: transparent;
-  }
-}
+
 .rise {
   opacity: 0;
   animation: rise 520ms var(--ease-out) both;
