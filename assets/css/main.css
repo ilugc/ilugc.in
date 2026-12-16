@@ -954,7 +954,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   border-collapse: collapse;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-size: var(--text-ui);
   line-height: 1.6;
 }
 .prose th, .prose td {
