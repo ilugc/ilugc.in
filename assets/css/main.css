@@ -5,9 +5,9 @@
    ────────────────────────────────────────────────────────────── */
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  src: url('/fonts/jetbrains-mono-extralight.ttf') format('truetype');
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 200;
   font-display: optional;
 }
 
@@ -76,12 +76,12 @@
   --selection: oklch(0.34 0.06 70);
 
   --font-mono: "Azeret Mono", ui-monospace, "SFMono-Regular", "Liberation Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --font-read:  "JetBrains Mono", monospace;
+  --font-read:  "JetBrains Mono";
 
   --text-label: 0.875rem;
   --text-ui-sm: 0.9375rem;
   --text-ui: 1rem;
-  --text-body: 1.1875rem;
+  --text-body: 1.1rem;
   --text-lead: clamp(1.1875rem, 1.5vw, 1.3125rem);
   --text-h2: clamp(1.5rem, 2.4vw, 1.875rem);
   --text-h1: clamp(2.25rem, 3.8vw, 3.25rem);
