@@ -621,8 +621,21 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .channel a:hover { background: var(--bg-elev); }
 .ch-name { font-size: var(--text-label); color: var(--amber); }
 .ch-val { font-size: var(--text-label); color: var(--ink); overflow-wrap: anywhere; }
-.ch-arrow { color: var(--ink-dim); font-size: var(--text-label); transition: color 150ms ease; }
-.channel a:hover .ch-arrow { color: var(--amber); }
+.ch-arrow {
+  color: var(--ink-dim);
+  font-size: var(--text-label);
+  transition: color 150ms ease, transform 160ms var(--ease-out);
+}
+.channel a:focus-visible .ch-arrow {
+  color: var(--amber);
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .channel a:hover .ch-arrow {
+    color: var(--amber);
+    transform: translateX(3px);
+  }
+}
 
 .archive-note {
   max-width: 68ch;
@@ -1071,6 +1084,9 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   .repl:not(:focus-within) .cmd-input:placeholder-shown + .caret { animation: none; }
   .out-cmd, .out-body { animation: fade-in 200ms ease both; animation-delay: 0ms; }
   .chip:active { transform: none; }
+  .ch-arrow { transition: color 150ms ease; }
+  .channel a:focus-visible .ch-arrow,
+  .channel a:hover .ch-arrow { transform: none; }
 }
 
 /* responsive */
