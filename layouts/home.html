@@ -54,7 +54,9 @@
         </div>
         <div class="meet-info">
           <p class="meet-place">Room No. 3, Aerospace Engineering<br>IIT Madras, Chennai</p>
-          <p class="meet-note">Talks, demos, and after-talk discussion. Guests are welcome. No membership needed.</p>
+          {{ with .Content }}
+          <div class="meet-status">{{ . }}</div>
+          {{ end }}
           <p class="meet-links">
             <a href="https://www.openstreetmap.org/?mlat=12.991898&amp;mlon=80.228289#map=19/12.991898/80.228289" target="_blank" rel="noopener">OpenStreetMap ↗</a>,
             <a href="https://www.meetup.com/ilug-c/" target="_blank" rel="noopener">Meetup ↗</a>
