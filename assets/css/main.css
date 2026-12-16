@@ -95,8 +95,9 @@
   --radius-sm: 2px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --banner-dur: 640ms;
-  --banner-delay: 100ms;
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --banner-dur: 1200ms;
+  --banner-delay: 120ms;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -310,13 +311,13 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   background: linear-gradient(to bottom, color-mix(in oklab, var(--amber) 40%, transparent) 0, color-mix(in oklab, var(--amber) 12%, transparent) 3px, transparent 28px);
   pointer-events: none;
   opacity: 0;
-  animation: banner-scan var(--banner-dur) linear var(--banner-delay) both;
+  animation: banner-scan var(--banner-dur) var(--ease-in-out) var(--banner-delay) both;
 }
 .banner-img {
   display: block;
   width: 100%;
   height: auto;
-  animation: banner-print var(--banner-dur) steps(12, end) var(--banner-delay) both;
+  animation: banner-print var(--banner-dur) var(--ease-in-out) var(--banner-delay) both;
 }
 
 .hero-grid {
@@ -1022,8 +1023,8 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 @keyframes banner-scan {
   0% { transform: translateY(0); opacity: 0; }
-  10% { opacity: 1; }
-  88% { opacity: 0.85; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.65; }
   100% { transform: translateY(100%); opacity: 0; }
 }
 @keyframes blink {
