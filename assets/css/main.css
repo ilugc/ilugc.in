@@ -535,6 +535,13 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
 }
+
+#meet .section-body { 
+  outline: 1px dashed var(--amber);
+  outline-offset: 0px;
+  animation: flicker-then-glow 2s linear both;
+}
+
 .meet-kicker {
   margin: 0 0 var(--space-2);
   font-family: var(--font-mono);
@@ -1083,6 +1090,16 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes flicker-then-glow {
+  0%   { outline-color: transparent; animation-timing-function: step-end; }
+  4%   { outline-color: var(--amber); animation-timing-function: step-end; } 
+  8%   { outline-color: transparent; animation-timing-function: step-end; }
+  12%  { outline-color: var(--amber); animation-timing-function: step-end; } 
+  16%  { outline-color: transparent; }
+  20%  { outline-color: transparent; animation-timing-function: ease-in; }
+  100% { outline-color: var(--amber); }                                      
+}
+
 .rise {
   opacity: 0;
   animation: rise 520ms var(--ease-out) both;
@@ -1098,6 +1115,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   .ch-arrow { transition: color 150ms ease; }
   .channel a:focus-visible .ch-arrow,
   .channel a:hover .ch-arrow { transform: none; }
+  #meet .section-body { animation: none; }
 }
 
 /* responsive */
