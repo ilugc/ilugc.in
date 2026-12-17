@@ -257,7 +257,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   right: 1rem;
   width: 200px;
   background: var(--bg-elev);
-  border: 1px solid var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
   border-radius: 6px;
   padding: 0.5rem 0;
   z-index: 999;
@@ -274,6 +274,11 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 
 .nav-mobile a:last-child { 
   border-bottom: none;
+}
+
+.nav-mobile .nav-link:hover, 
+.nav-mobile .nav-link.is-active { 
+  border-bottom: 1px solid var(--selection) !important;
 }
 
 .status {
