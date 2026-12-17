@@ -888,6 +888,12 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   letter-spacing: -0.018em;
   scroll-margin-top: 5rem;
 }
+
+.prose h2::before { 
+  content: "## ";
+  color: var(--amber); 
+}
+
 .prose h3 {
   margin: 1.9em 0 0.5em;
   font-family: var(--font-read);
@@ -897,6 +903,12 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   letter-spacing: -0.01em;
   scroll-margin-top: 5rem;
 }
+
+.prose h3::before { 
+  content: "### ";
+  color: var(--amber); 
+}
+
 .prose h4 {
   margin: 1.7em 0 0.45em;
   font-family: var(--font-mono);
@@ -907,6 +919,12 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   color: var(--ink-soft);
   scroll-margin-top: 5rem;
 }
+
+.prose h4::before { 
+  content: "#### ";
+  color: var(--amber); 
+}
+
 .prose ul, .prose ol { margin: 0 0 1.3em; padding-left: 1.4em; }
 .prose li { margin: 0.4em 0; padding-left: 0.2em; }
 .prose li::marker { color: var(--amber); }
