@@ -1150,7 +1150,15 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 
 @media (max-width: 720px) {
-  :root { --text-body: 1.125rem; }
+  :root {
+    --text-ui-sm: 0.875rem;
+    --text-ui: 0.9375rem;
+    --text-body: 1rem;
+    --text-lead: 1.0625rem;
+    --text-h2: 1.375rem;
+    --text-h1: 2rem;
+    --text-article: 1.625rem;
+  }
   .topbar-in { 
     gap: var(--space-2) var(--space-3); 
     font-size: var(--text-label); 
@@ -1206,9 +1214,20 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   .post-nav-next { grid-column: 1; align-items: flex-start; text-align: left; }
   .tagline .rule { display: none; }
   .banner-wrap { margin-bottom: var(--space-5); }
+  .post-row .title { font-size: 1.0625rem; }
+  .archive-title { font-size: 1.25rem; }
+  .archive-excerpt, .meet-status p, .archive-note p { font-size: 1rem; }
+  .meet-day { font-size: 1.375rem; }
+  .post-nav-t { font-size: 1.0625rem; }
+  .prose h3 { font-size: 1.1875rem; }
+  .prose pre { font-size: 0.8125rem; }
 }
 
 @media (max-width: 420px) {
+  :root {
+    --text-h1: 1.875rem;
+    --text-article: 1.5rem;
+  }
   .repl { gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-2); }
   .repl label { font-size: var(--text-label); }
   .cmd-input { font-size: var(--text-ui-sm); }
