@@ -265,20 +265,6 @@ button, [role="button"] {
   display: none; 
 }
 
-.nav-mobile.open {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 100%;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  width: 200px;
-  background: var(--bg-elev);
-  border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
-  border-radius: 6px;
-  padding: 0.5rem 0;
-  z-index: 999;
-}
-
 .nav-mobile a {
   display: block;
   padding: 0.65rem 1.25rem;
@@ -1233,7 +1219,7 @@ button, [role="button"] {
 
   .mobile-menu-btn svg {
     grid-area: 1 / 1;     
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
   }
 
   .mobile-menu-btn .icon-close {
@@ -1249,6 +1235,56 @@ button, [role="button"] {
   .mobile-menu-btn.open .icon-close {
     opacity: 1;
     transform: none;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+  }
+
+  .section,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  #main {
+    scroll-margin-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+
+  .nav-mobile {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    width: 200px;
+    max-height: calc(100svh - 6rem - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg-elev);
+    border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
+    border-radius: 6px;
+    padding: 0.5rem 0;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      visibility 0s linear 180ms;
+  }
+
+  .nav-mobile.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      visibility 0s linear 0s;
   }
 
   .channels { grid-template-columns: 1fr; }
@@ -1283,4 +1319,15 @@ button, [role="button"] {
   .repl-hint, .repl-out { padding-left: var(--space-3); padding-right: var(--space-3); }
   .chip { padding: 2px 5px; }
   .repl-hint { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-mobile {
+    transform: none;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+  .nav-mobile.open {
+    transform: none;
+    transition: opacity 200ms ease, visibility 0s linear 0s;
+  }
 }

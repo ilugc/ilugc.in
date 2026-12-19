@@ -20,6 +20,7 @@
     const isOpen = () => mobileNav.classList.contains('open');
     const setMenu = (open) => {
       mobileNav.classList.toggle('open', open);
+      mobileNav.toggleAttribute('inert', !open);
       menuBtn.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
     };

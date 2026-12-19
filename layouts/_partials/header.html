@@ -28,7 +28,7 @@
       </svg>
     </button>
 
-    <nav class="nav-mobile" id="nav-mobile">
+    <nav class="nav-mobile" id="nav-mobile" inert>
       {{- range site.Menus.main -}}
         {{- $url := .URL -}}
         {{- with .PageRef -}}
