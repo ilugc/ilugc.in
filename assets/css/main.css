@@ -1184,6 +1184,8 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
     display: grid;     
     place-items: center;
     padding: 4px;
+    min-width: 44px;
+    min-height: 44px;
     cursor: pointer;
   }
 
