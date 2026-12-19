@@ -600,7 +600,7 @@ button, [role="button"] {
 .meet-links a { color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
 
 .meet-status { margin: 0 0 var(--space-4); max-width: 48ch; }
-.meet-status p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-soft); }
+.meet-status p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-soft); overflow-wrap: anywhere; }
 .meet-status p + p { margin-top: var(--space-2); }
 
 .post-rows { list-style: none; margin: 0; padding: 0; }
@@ -623,7 +623,7 @@ button, [role="button"] {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.post-row .title { font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.35; }
+.post-row .title { font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
 .more-link {
   margin: var(--space-4) 0 0;
   font-family: var(--font-mono);
@@ -651,7 +651,7 @@ button, [role="button"] {
   text-decoration: none;
   transition: background 150ms ease;
 }
-.ch-name { font-size: var(--text-label); color: var(--amber); }
+.ch-name { font-size: var(--text-label); color: var(--amber); overflow-wrap: anywhere; }
 .ch-val { font-size: var(--text-label); color: var(--ink); overflow-wrap: anywhere; }
 .ch-arrow {
   color: var(--ink-dim);
@@ -670,7 +670,7 @@ button, [role="button"] {
   border-radius: var(--radius);
   background: var(--bg-elev);
 }
-.archive-note p { margin: 0 0 var(--space-3); font-size: 1.0625rem; line-height: 1.68; color: var(--ink-soft); }
+.archive-note p { margin: 0 0 var(--space-3); font-size: 1.0625rem; line-height: 1.68; color: var(--ink-soft); overflow-wrap: anywhere; }
 .archive-note p:last-child { margin: 0; }
 .archive-note a { text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
 
@@ -762,8 +762,9 @@ button, [role="button"] {
   letter-spacing: -0.02em;
   max-width: 26ch;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.page-sub { max-width: 60ch; margin: 0; font-size: var(--text-body); line-height: 1.65; color: var(--ink-soft); }
+.page-sub { max-width: 60ch; margin: 0; font-size: var(--text-body); line-height: 1.65; color: var(--ink-soft); overflow-wrap: anywhere; }
 
 .archive-list { 
   list-style: none;
@@ -798,6 +799,7 @@ button, [role="button"] {
   line-height: 1.3;
   letter-spacing: -0.012em;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 .archive-title a { color: var(--ink); text-decoration: none; transition: color 150ms ease; }
 .archive-excerpt {
@@ -810,12 +812,14 @@ button, [role="button"] {
   line-height: 1.62;
   color: var(--ink-soft);
   max-width: 66ch;
+  overflow-wrap: anywhere;
 }
 .archive-meta {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-label);
   color: var(--ink-dim);
+  overflow-wrap: anywhere;
 }
 
 .pager {
@@ -849,6 +853,7 @@ button, [role="button"] {
   letter-spacing: -0.02em;
   max-width: 28ch;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .article-meta {
   display: flex;
@@ -876,7 +881,7 @@ button, [role="button"] {
 .toc ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-6); }
 .toc ul ul { columns: 1; padding-left: var(--space-4); }
 .toc li { margin: 0; break-inside: avoid; }
-.toc a { display: inline-block; padding: 2px 0; color: var(--ink-soft); text-decoration: none; line-height: 1.65; }
+.toc a { display: inline-block; padding: 2px 0; color: var(--ink-soft); text-decoration: none; line-height: 1.65; overflow-wrap: anywhere; }
 
 .prose {
   max-width: 70ch;
@@ -884,7 +889,7 @@ button, [role="button"] {
   font-size: var(--text-body);
   line-height: 1.72;
   color: var(--ink);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .prose > :first-child { margin-top: 0; }
 .prose > :last-child { margin-bottom: 0; }
@@ -1029,17 +1034,17 @@ button, [role="button"] {
   padding-top: var(--space-5);
   border-top: 1px dashed var(--line-strong);
 }
-.post-nav a { display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
+.post-nav a { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; text-decoration: none; }
 .post-nav-prev { align-items: flex-start; }
 .post-nav-next { grid-column: 2; align-items: flex-end; text-align: right; }
 .post-nav-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.04em; text-transform: none; color: var(--ink-dim); }
-.post-nav-t { font-family: var(--font-read); font-size: 1.125rem; line-height: 1.4; color: var(--ink); transition: color 150ms ease; }
+.post-nav-t { font-family: var(--font-read); font-size: 1.125rem; line-height: 1.4; color: var(--ink); transition: color 150ms ease; overflow-wrap: anywhere; }
 
 /* terms, taxonomy, 404 */
 .term-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .term-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-2); border-top: 1px solid var(--line); }
-.term-list a { font-family: var(--font-read); font-size: var(--text-body); color: var(--ink); text-decoration: none; }
-.term-list .count { font-family: var(--font-mono); font-size: var(--text-label); color: var(--ink-dim); }
+.term-list a { font-family: var(--font-read); font-size: var(--text-body); color: var(--ink); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.term-list .count { font-family: var(--font-mono); font-size: var(--text-label); color: var(--ink-dim); flex-shrink: 0; }
 .empty-note { color: var(--ink-soft); font-style: italic; }
 
 .error-page { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: var(--space-8); }
@@ -1151,7 +1156,7 @@ button, [role="button"] {
   .hero-grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .hero-intro { max-width: 42rem; }
   .terminal { max-width: 42rem; }
-  .meet { grid-template-columns: 1fr; gap: var(--space-5); }
+  .meet { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 
   .footer-in { 
     grid-template-columns: minmax(0, 1fr);
@@ -1235,8 +1240,8 @@ button, [role="button"] {
   .channel a { grid-template-columns: 104px minmax(0, 1fr) auto; }
   .chip { padding: 3px 7px; }
   .repl-hint { gap: 6px; }
-  .post-row a { grid-template-columns: 1fr; gap: 2px; }
-  .archive-item { grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-4) 0; }
+  .post-row a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .archive-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-4) 0; }
   .archive-date { padding-top: 0; }
   .toc ul { columns: 1; }
   .prose table { width: 100%; }
