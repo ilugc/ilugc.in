@@ -1150,6 +1150,7 @@ button, [role="button"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .rise { animation: fade-in 200ms ease both; animation-delay: 0ms; }
   .banner-img, .banner-wrap::after { animation: none; }
   .repl:not(:focus-within) .cmd-input:placeholder-shown + .caret { animation: none; }
@@ -1158,6 +1159,8 @@ button, [role="button"] {
   .ch-arrow { transition: color 150ms ease; }
   .channel a:focus-visible .ch-arrow,
   .channel a:hover .ch-arrow { transform: none; }
+  .mobile-menu-btn .icon-menu,
+  .mobile-menu-btn .icon-close { transition: none; }
   #meet .section-body { animation: none; }
 }
 
