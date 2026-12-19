@@ -408,6 +408,7 @@ button, [role="button"] {
 .terminal:focus-within { border-color: var(--amber); }
 .terminal-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   padding: 10px var(--space-4);
@@ -423,13 +424,14 @@ button, [role="button"] {
 
 .repl {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-4) var(--space-2);
   background: transparent;
 }
-.repl label { font-family: var(--font-mono); font-size: var(--text-ui-sm); white-space: nowrap; cursor: text; }
-.field { position: relative; display: flex; flex: 1; min-width: 0; }
+.repl label { font-family: var(--font-mono); font-size: var(--text-ui-sm); overflow-wrap: anywhere; cursor: text; }
+.field { position: relative; display: flex; flex: 1; min-width: 6ch; }
 .cmd-input {
   flex: 1;
   min-width: 0;
@@ -599,6 +601,12 @@ button, [role="button"] {
 }
 .meet-links a { color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
 
+.cmdline, .tagline, .hero-title, .lede, .lede-meta,
+.meet-kicker, .meet-day, .meet-time, .meet-place, .meet-links {
+  overflow-wrap: anywhere;
+}
+
+.meet > * { min-width: 0; }
 .meet-status { margin: 0 0 var(--space-4); max-width: 48ch; }
 .meet-status p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-soft); overflow-wrap: anywhere; }
 .meet-status p + p { margin-top: var(--space-2); }
@@ -689,6 +697,8 @@ button, [role="button"] {
 }
 .ascii-box {
   margin: 0 0 var(--space-4);
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: clamp(0.5rem, calc((100vw - 2 * var(--gutter)) / 34), 0.8125rem);
   line-height: 1.45;
@@ -1153,7 +1163,7 @@ button, [role="button"] {
 
 /* responsive */
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .hero-intro { max-width: 42rem; }
   .terminal { max-width: 42rem; }
   .meet { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
@@ -1167,6 +1177,8 @@ button, [role="button"] {
     display: flex; 
     flex-direction: column;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .footer-links { 
