@@ -40,6 +40,16 @@
     });
   }
 
+  document.querySelectorAll('.post-nav a').forEach((link) => {
+    const press = () => link.classList.add('is-pressed');
+    const release = () => link.classList.remove('is-pressed');
+    link.addEventListener('pointerdown', press);
+    link.addEventListener('pointerup', release);
+    link.addEventListener('pointercancel', release);
+    link.addEventListener('pointerleave', release);
+    link.addEventListener('blur', release);
+  });
+
   const form = document.getElementById('repl');
   if (!form) return;
 

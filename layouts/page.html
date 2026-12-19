@@ -34,10 +34,18 @@
     {{- if or .PrevInSection .NextInSection }}
     <nav class="post-nav" aria-label="Post navigation">
       {{- with .PrevInSection }}
-      <a class="post-nav-prev" href="{{ .RelPermalink }}"><span class="post-nav-k">← older</span><span class="post-nav-t">{{ .Title }}</span></a>
+      <a class="post-nav-prev" href="{{ .RelPermalink }}" aria-label="Previous post: {{ .Title }}">
+        <span class="post-nav-k post-nav-k-desktop" aria-hidden="true">← older</span>
+        <span class="post-nav-k post-nav-k-mobile" aria-hidden="true"><span class="post-nav-arrow">←</span> previous</span>
+        <span class="post-nav-t">{{ .Title }}</span>
+      </a>
       {{- end }}
       {{- with .NextInSection }}
-      <a class="post-nav-next" href="{{ .RelPermalink }}"><span class="post-nav-k">newer →</span><span class="post-nav-t">{{ .Title }}</span></a>
+      <a class="post-nav-next" href="{{ .RelPermalink }}" aria-label="Next post: {{ .Title }}">
+        <span class="post-nav-k post-nav-k-desktop" aria-hidden="true">newer →</span>
+        <span class="post-nav-k post-nav-k-mobile" aria-hidden="true">next <span class="post-nav-arrow">→</span></span>
+        <span class="post-nav-t">{{ .Title }}</span>
+      </a>
       {{- end }}
     </nav>
     {{- end -}}
