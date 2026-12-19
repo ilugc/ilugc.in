@@ -13,6 +13,32 @@
     setInterval(tick, 1000);
   }
 
+  // Mobile menu: state changes immediately on click; Escape and outside taps close it.
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+  const mobileNav = document.querySelector('.nav-mobile');
+  if (menuBtn && mobileNav) {
+    const isOpen = () => mobileNav.classList.contains('open');
+    const setMenu = (open) => {
+      mobileNav.classList.toggle('open', open);
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setMenu(false);
+      menuBtn.focus();
+    });
+    document.addEventListener('click', (event) => {
+      if (!isOpen() || menuBtn.contains(event.target) || mobileNav.contains(event.target)) return;
+      setMenu(false);
+    });
+    mobileNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+  }
+
   const form = document.getElementById('repl');
   if (!form) return;
 

@@ -17,12 +17,7 @@
     </nav>
 
     <!-- Mobile view -->
-    <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false"
-      onclick="
-        const open = this.closest('.topbar-in').querySelector('.nav-mobile').classList.toggle('open');
-        this.classList.toggle('open', open);
-        this.setAttribute('aria-expanded', open);
-      ">
+    <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
       <svg class="icon-menu" width="30px" height="30px" viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M6.5 10.32C8.433 10.32 10 8.753 10 6.82001C10 4.88701 8.433 3.32001 6.5 3.32001C4.567 3.32001 3 4.88701 3 6.82001C3 8.753 4.567 10.32 6.5 10.32Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M17.5 10.32C19.433 10.32 21 8.753 21 6.82001C21 4.88701 19.433 3.32001 17.5 3.32001C15.567 3.32001 14 4.88701 14 6.82001C14 8.753 15.567 10.32 17.5 10.32Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,7 +28,7 @@
       </svg>
     </button>
 
-    <nav class="nav-mobile">
+    <nav class="nav-mobile" id="nav-mobile">
       {{- range site.Menus.main -}}
         {{- $url := .URL -}}
         {{- with .PageRef -}}
