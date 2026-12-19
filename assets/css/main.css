@@ -341,21 +341,6 @@ button, [role="button"] {
   align-items: start;
 }
 
-.tagline {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-.tagline .rule { color: var(--ink-faint); letter-spacing: -0.08em; }
-
 .hero-title {
   margin: 0 0 var(--space-5);
   font-family: var(--font-read);
@@ -587,7 +572,7 @@ button, [role="button"] {
 }
 .meet-links a { color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
 
-.cmdline, .tagline, .hero-title, .lede, .lede-meta,
+.cmdline, .hero-title, .lede, .lede-meta,
 .meet-kicker, .meet-day, .meet-time, .meet-place, .meet-links {
   overflow-wrap: anywhere;
 }
@@ -1299,7 +1284,6 @@ button, [role="button"] {
   .post-nav-next:active .post-nav-arrow,
   .post-nav-next:focus-visible .post-nav-arrow,
   .post-nav-next.is-pressed .post-nav-arrow { color: var(--amber); transform: translateX(3px); }
-  .tagline .rule { display: none; }
   .banner-wrap { margin-bottom: var(--space-5); }
   .post-row .title { font-size: 1.0625rem; }
   .archive-title { font-size: 1.25rem; }

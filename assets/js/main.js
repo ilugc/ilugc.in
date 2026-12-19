@@ -104,7 +104,7 @@
       'clear   clear this output',
     ],
     about: [
-      'Indian Linux Users\' Group, Chennai, started in 1997. One of the oldest Linux users groups in India. We conduct meetings on second Saturday of every month at IIT.',
+      'Indian Linux Users Group, Chennai, started in 1997. One of the oldest Linux users groups in India. We conduct meetings on second Saturday of every month at IIT.',
     ],
   };
 
