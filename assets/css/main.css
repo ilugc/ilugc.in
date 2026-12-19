@@ -194,7 +194,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .topbar-in {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   margin: 0 180px 0 180px;
   gap: var(--space-2) var(--space-5);
@@ -213,8 +213,8 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   white-space: nowrap;
 }
 .brand:hover { color: var(--ink); }
-.brand-mark { display: block; width: 24px; height: auto; }
-.brand-name { font-weight: 600; font-size: var(--text-ui); letter-spacing: 0.06em; }
+.brand-mark { display: block; width: auto; height: 2.75rem; padding-bottom: 5px; }
+.brand-name { font-weight: 600; font-size: var(--text-ui); letter-spacing: 0.06em; line-height: 1;}
 .brand-tld { color: var(--ink-dim); font-weight: 400; }
 
 .mainnav {
