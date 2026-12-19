@@ -438,7 +438,7 @@ button, [role="button"] {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: var(--text-ui);
+  font-size: 1rem;
   caret-color: var(--amber);
 }
 .cmd-input:focus-visible { outline: none; }
@@ -1260,7 +1260,6 @@ button, [role="button"] {
   }
   .repl { gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-2); }
   .repl label { font-size: var(--text-label); }
-  .cmd-input { font-size: var(--text-ui-sm); }
   .repl-hint, .repl-out { padding-left: var(--space-3); padding-right: var(--space-3); }
   .chip { padding: 2px 5px; }
   .repl-hint { gap: 4px; }
