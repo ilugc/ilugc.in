@@ -110,7 +110,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
 
 body {
   margin: 0;
@@ -141,7 +146,14 @@ a {
   text-underline-offset: 0.2em;
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
-a:hover { color: var(--amber); text-decoration-color: var(--amber); }
+a:active { opacity: 0.72; }
+
+button, a, [role="button"], summary { touch-action: manipulation; }
+button, [role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 
 ::selection { background: var(--selection); color: var(--ink); }
 
@@ -212,7 +224,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   text-decoration: none;
   white-space: nowrap;
 }
-.brand:hover { color: var(--ink); }
 .brand-mark { display: block; width: auto; height: 2.75rem; padding-bottom: 5px; }
 .brand-name { font-weight: 600; font-size: var(--text-ui); letter-spacing: 0.06em; line-height: 1;}
 .brand-tld { color: var(--ink-dim); font-weight: 400; }
@@ -232,7 +243,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   border-bottom: 1px dashed transparent;
   transition: color 150ms ease, border-color 150ms ease;
 }
-.nav-link:hover { color: var(--ink); border-bottom-color: var(--amber); }
 .nav-link.is-active { color: var(--amber); border-bottom-color: var(--amber); }
 
 .mobile-menu-btn { 
@@ -240,6 +250,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   background: transparent;
   border: none;
 }
+.mobile-menu-btn:active { opacity: 0.72; }
 
 .mobile-menu-btn svg { 
   background-color: none;
@@ -276,7 +287,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   border-bottom: none;
 }
 
-.nav-mobile .nav-link:hover, 
 .nav-mobile .nav-link.is-active { 
   border-bottom: 1px solid var(--selection) !important;
   color: var(--amber);
@@ -307,7 +317,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   color: var(--ink-dim);
 }
 .cmdline a { color: var(--ink-dim); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
-.cmdline a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
 .banner-wrap {
   position: relative;
@@ -471,7 +480,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   cursor: pointer;
   transition: color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
 }
-.chip:hover { color: var(--amber); border-color: var(--amber); }
 .chip:active { transform: scale(0.97); }
 
 .repl-out { max-height: 264px; overflow-y: auto; padding: 0 var(--space-4); }
@@ -585,7 +593,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   color: var(--ink-dim);
 }
 .meet-links a { color: var(--ink); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
-.meet-links a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
 .meet-status { margin: 0 0 var(--space-4); max-width: 48ch; }
 .meet-status p { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-soft); }
@@ -604,7 +611,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   text-decoration: none;
   transition: color 150ms ease, background 150ms ease;
 }
-.post-row a:hover { background: var(--bg-elev); color: var(--amber); }
 .post-row time {
   font-family: var(--font-mono);
   font-size: var(--text-label);
@@ -619,7 +625,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   font-size: var(--text-label);
 }
 .more-link a { text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
-.more-link a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
 .channels {
   list-style: none;
@@ -641,7 +646,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   text-decoration: none;
   transition: background 150ms ease;
 }
-.channel a:hover { background: var(--bg-elev); }
 .ch-name { font-size: var(--text-label); color: var(--amber); }
 .ch-val { font-size: var(--text-label); color: var(--ink); overflow-wrap: anywhere; }
 .ch-arrow {
@@ -652,12 +656,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .channel a:focus-visible .ch-arrow {
   color: var(--amber);
   transform: translateX(3px);
-}
-@media (hover: hover) and (pointer: fine) {
-  .channel a:hover .ch-arrow {
-    color: var(--amber);
-    transform: translateX(3px);
-  }
 }
 
 .archive-note {
@@ -670,7 +668,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .archive-note p { margin: 0 0 var(--space-3); font-size: 1.0625rem; line-height: 1.68; color: var(--ink-soft); }
 .archive-note p:last-child { margin: 0; }
 .archive-note a { text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
-.archive-note a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
 /* footer */
 .site-footer {
@@ -712,7 +709,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 }
 .footer-links a { color: var(--ink-soft); text-decoration: none; }
 .footer-links a::before { content: "$ "; color: var(--amber); }
-.footer-links a:hover { color: var(--amber); }
 .footer-base {
   display: flex;
   justify-content: space-between;
@@ -799,7 +795,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   text-wrap: pretty;
 }
 .archive-title a { color: var(--ink); text-decoration: none; transition: color 150ms ease; }
-.archive-title a:hover { color: var(--amber); }
 .archive-excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -830,7 +825,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   font-size: var(--text-label);
 }
 .pager a { text-decoration: none; border-bottom: 1px dashed var(--line-strong); color: var(--ink-soft); }
-.pager a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 .pager .count { color: var(--ink-dim); }
 .pager .spacer { min-width: 1px; }
 
@@ -873,13 +867,11 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   font-size: var(--text-label);
 }
 .toc summary { cursor: pointer; color: var(--ink-soft); letter-spacing: 0.02em; text-transform: none; font-size: var(--text-label); }
-.toc summary:hover { color: var(--amber); }
 .toc nav { margin-top: var(--space-3); }
 .toc ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-6); }
 .toc ul ul { columns: 1; padding-left: var(--space-4); }
 .toc li { margin: 0; break-inside: avoid; }
 .toc a { display: inline-block; padding: 2px 0; color: var(--ink-soft); text-decoration: none; line-height: 1.65; }
-.toc a:hover { color: var(--amber); }
 
 .prose {
   max-width: 70ch;
@@ -944,7 +936,6 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .prose strong { font-weight: 600; color: var(--ink); }
 .prose em { font-style: italic; }
 .prose a { color: var(--blue); text-decoration-color: color-mix(in oklab, var(--blue) 45%, transparent); }
-.prose a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .prose hr { margin: 2.5em 0; border: 0; border-top: 1px dashed var(--line-strong); }
 .prose img {
   display: block;
@@ -1038,13 +1029,11 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .post-nav-next { grid-column: 2; align-items: flex-end; text-align: right; }
 .post-nav-k { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.04em; text-transform: none; color: var(--ink-dim); }
 .post-nav-t { font-family: var(--font-read); font-size: 1.125rem; line-height: 1.4; color: var(--ink); transition: color 150ms ease; }
-.post-nav a:hover .post-nav-t { color: var(--amber); }
 
 /* terms, taxonomy, 404 */
 .term-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .term-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-2); border-top: 1px solid var(--line); }
 .term-list a { font-family: var(--font-read); font-size: var(--text-body); color: var(--ink); text-decoration: none; }
-.term-list a:hover { color: var(--amber); }
 .term-list .count { font-family: var(--font-mono); font-size: var(--text-label); color: var(--ink-dim); }
 .empty-note { color: var(--ink-soft); font-style: italic; }
 
@@ -1061,7 +1050,35 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .error-text { max-width: 46ch; margin: 0 0 var(--space-5); font-size: var(--text-body); line-height: 1.65; color: var(--ink-soft); }
 .error-links { margin: 0; font-family: var(--font-mono); font-size: var(--text-ui-sm); color: var(--ink-dim); }
 .error-links a { text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
-.error-links a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: var(--amber); text-decoration-color: var(--amber); }
+  .nav-link:hover { color: var(--ink); border-bottom-color: var(--amber); }
+  .nav-mobile .nav-link:hover {
+    color: var(--ink);
+    border-bottom: 1px solid var(--selection) !important;
+  }
+  .cmdline a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .chip:hover { color: var(--amber); border-color: var(--amber); }
+  .meet-links a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .post-row a:hover { background: var(--bg-elev); color: var(--amber); }
+  .more-link a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .channel a:hover { background: var(--bg-elev); }
+  .channel a:hover .ch-arrow {
+    color: var(--amber);
+    transform: translateX(3px);
+  }
+  .archive-note a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .footer-links a:hover { color: var(--amber); }
+  .archive-title a:hover { color: var(--amber); }
+  .pager a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .toc summary:hover { color: var(--amber); }
+  .toc a:hover { color: var(--amber); }
+  .prose a:hover { color: var(--amber); text-decoration-color: var(--amber); }
+  .post-nav a:hover .post-nav-t { color: var(--amber); }
+  .term-list a:hover { color: var(--amber); }
+  .error-links a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+}
 
 /* motion */
 @keyframes rise {
