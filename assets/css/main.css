@@ -482,7 +482,7 @@ button, [role="button"] {
 }
 .chip:active { transform: scale(0.97); }
 
-.repl-out { max-height: 264px; overflow-y: auto; padding: 0 var(--space-4); }
+.repl-out { max-height: 264px; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--space-4); }
 .repl-out:not(:empty) { padding-bottom: var(--space-4); }
 .out-block + .out-block {
   margin-top: var(--space-3);
