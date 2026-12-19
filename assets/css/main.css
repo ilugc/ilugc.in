@@ -267,7 +267,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
   display: block;
   padding: 0.65rem 1.25rem;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--ink-soft);
   border-bottom: 1px solid var(--selection);
   font-family: var(--font-mono);
 }
@@ -279,6 +279,7 @@ a:hover { color: var(--amber); text-decoration-color: var(--amber); }
 .nav-mobile .nav-link:hover, 
 .nav-mobile .nav-link.is-active { 
   border-bottom: 1px solid var(--selection) !important;
+  color: var(--amber);
 }
 
 .status {
