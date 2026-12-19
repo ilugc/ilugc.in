@@ -46,6 +46,7 @@
   const out = document.getElementById('out');
   const chips = [...document.querySelectorAll('[data-cmd]')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const history = [];
   let histIndex = 0;
 
@@ -66,40 +67,20 @@
     });
   };
 
-  let highlightTimer;
-  let scrollFallbackTimer;
-  let jumpGeneration = 0;
-
-  const flashTarget = (body) => {
-    clearTimeout(highlightTimer);
-    body.classList.remove('is-target');
-    void body.offsetWidth;
-    body.classList.add('is-target');
-    highlightTimer = setTimeout(() => body.classList.remove('is-target'), 2500);
-  };
-
   const jump = (selector) => {
     const section = document.querySelector(selector);
-    const body = section.querySelector('.section-body');
-    if (!body) return;
-    const generation = ++jumpGeneration;
-    clearTimeout(scrollFallbackTimer);
+    if (!section) return;
     section.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',
     });
-    if (reduceMotion) {
-      flashTarget(body);
-      return;
-    }
-    const finish = () => {
-      if (generation !== jumpGeneration) return;
-      window.removeEventListener('scrollend', finish);
-      clearTimeout(scrollFallbackTimer);
-      flashTarget(body);
-    };
-    window.addEventListener('scrollend', finish, { once: true });
-    scrollFallbackTimer = setTimeout(finish, 900);
+  };
+
+  // Moving to a section drops focus so a phone keyboard cannot pull the view back.
+  const leaveTerminal = (selector) => {
+    input.blur();
+    jump(selector);
+    return true;
   };
 
   const answers = {
@@ -116,33 +97,35 @@
     ],
   };
 
+  // Returns true when the command moves the page away from the terminal.
   const run = (raw) => {
     const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === 'clear') { out.replaceChildren(); return; }
+    if (!cmd) return false;
+    if (cmd === 'clear') {
+      out.replaceChildren();
+      return false;
+    }
     history.push(cmd);
     histIndex = history.length;
 
+    if (cmd === 'meet') return leaveTerminal('#meet');
+    if (cmd === 'posts' || cmd === 'ls') return leaveTerminal('#posts');
+    if (cmd === 'chat' || cmd === 'channels') return leaveTerminal('#channels');
+
     if (cmd === 'help') {
       echo(cmd, answers.help);
-    } else if (cmd === 'meet') {
-      jump('#meet');
-    } else if (cmd === 'posts' || cmd === 'ls') {
-      jump('#posts');
-    } else if (cmd === 'chat' || cmd === 'channels') {
-      jump('#channels');
     } else if (cmd === 'about' || cmd === 'whoami') {
       echo(cmd, answers.about);
     } else {
       echo(cmd, ['command not found: ' + cmd + '. Try \'help\'.']);
     }
+    return false;
   };
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     run(input.value);
     input.value = '';
-    input.focus();
   });
 
   input.addEventListener('keydown', (event) => {
@@ -162,13 +145,13 @@
   });
 
   form.addEventListener('click', (event) => {
-    if (event.target === form) input.focus();
+    if (event.target === form) input.focus({ preventScroll: true });
   });
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      run(chip.dataset.cmd);
-      input.focus();
+      const navigated = run(chip.dataset.cmd);
+      if (!navigated && finePointer) input.focus({ preventScroll: true });
     });
   });
 })();
