@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap page-wrap">
+  <header class="page-head">
+    <p class="cmdline"><span class="ps1" aria-hidden="true">$</span> ls /{{ .Data.Plural }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-sub">Browse posts by {{ .Data.Singular }}.</p>
+  </header>
+  {{- $terms := .Data.Terms.Alphabetical -}}
+  {{- if $terms }}
+  <ul class="term-list">
+    {{- range $terms }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span class="count">{{ .Count }}</span></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-note">No terms yet.</p>
+  {{- end }}
+</div>
+{{ end }}

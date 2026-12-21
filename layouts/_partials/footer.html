@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <pre class="ascii-box" aria-hidden="true">+-----------------------------------------------+
+|  free/libre/open source software, est. 1997.  |
++-----------------------------------------------+</pre>
+      <p class="footer-note">Indian Linux Users Group Chennai</p>
+    </div>
+    <nav class="footer-links" aria-label="Elsewhere">
+      {{- range site.Menus.footer -}}
+        <a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+      {{- end -}}
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <span>ilugc.in, built with Hugo, no trackers</span>
+    <span>Chennai, Tamil Nadu</span>
+  </div>
+</footer>

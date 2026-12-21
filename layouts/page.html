@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" -}}
+{{- $back := site.Home.RelPermalink -}}
+{{- if $isPost -}}
+  {{- with site.GetPage "/posts" -}}{{- $back = .RelPermalink -}}{{- end -}}
+{{- end -}}
+<div class="wrap page-wrap">
+  <div class="read">
+  <p class="cmdline backline"><a href="{{ $back }}">← {{ if $isPost }}~/posts{{ else }}~/{{ end }}</a></p>
+  <article>
+    <header class="article-head">
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- if or $isPost (not .Date.IsZero) }}
+      <p class="article-meta">
+        {{- if not .Date.IsZero -}}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{- end -}}
+        {{- if $isPost -}}{{ if not .Date.IsZero }}, {{ end }}<span>{{ partial "author.html" . }}</span>, <span>{{ .ReadingTime }} min read</span>{{- end -}}
+      </p>
+      {{- end }}
+    </header>
+
+    {{- if and $isPost (in .TableOfContents "<li>") }}
+    <details class="toc">
+      <summary>contents</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </article>
+
+  {{- if $isPost -}}
+    {{- if or .PrevInSection .NextInSection }}
+    <nav class="post-nav" aria-label="Post navigation">
+      {{- with .PrevInSection }}
+      <a class="post-nav-prev" href="{{ .RelPermalink }}" aria-label="Previous post: {{ .Title }}">
+        <span class="post-nav-k post-nav-k-desktop" aria-hidden="true">← older</span>
+        <span class="post-nav-k post-nav-k-mobile" aria-hidden="true"><span class="post-nav-arrow">←</span> previous</span>
+        <span class="post-nav-t">{{ .Title }}</span>
+      </a>
+      {{- end }}
+      {{- with .NextInSection }}
+      <a class="post-nav-next" href="{{ .RelPermalink }}" aria-label="Next post: {{ .Title }}">
+        <span class="post-nav-k post-nav-k-desktop" aria-hidden="true">newer →</span>
+        <span class="post-nav-k post-nav-k-mobile" aria-hidden="true">next <span class="post-nav-arrow">→</span></span>
+        <span class="post-nav-t">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end -}}
+  {{- end }}
+  </div>
+</div>
+{{ end }}

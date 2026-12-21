@@ -1,0 +1,160 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="cmdline rise" style="--i:0"><span class="ps1" aria-hidden="true">$</span> cat /etc/ilugc/motd</p>
+    <figure class="banner-wrap rise" style="--i:1">
+      <img class="banner-img" src="{{ "header.png" | relURL }}" alt="ILUG in ASCII art" width="2350" height="880">
+    </figure>
+
+    <div class="hero-grid">
+      <div class="hero-intro rise" style="--i:2">
+        <h1 class="hero-title" id="hero-title">Indian Linux Users Group, <span class="accent">Chennai</span>.</h1>
+        <p class="lede">One of the oldest Linux users groups in India. A heterogeneous group of computer users from Chennai, united in our use of Free/Libre/Open Source Software and support of software freedom.</p>
+        <p class="lede-meta">Started in 1997. No formal membership. Anyone interested is welcome.</p>
+      </div>
+
+      <div class="terminal rise" id="prompt" style="--i:3">
+        <div class="terminal-head">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span>session: guest</span>
+          <span class="terminal-cwd">~/ilugc</span>
+        </div>
+        <form class="repl" id="repl" autocomplete="off">
+          <label class="ps1" for="cmd"><span aria-hidden="true">ilugc@chennai:~$</span><span class="visually-hidden">Terminal command</span></label>
+          <span class="field">
+            <input class="cmd-input" id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="help" aria-describedby="repl-hint">
+            <span class="caret" aria-hidden="true"></span>
+          </span>
+        </form>
+        <p class="repl-hint" id="repl-hint">
+          <span>try</span>
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="meet">meet</button>
+          <button type="button" class="chip" data-cmd="posts">posts</button>
+          <button type="button" class="chip" data-cmd="chat">chat</button>
+          <button type="button" class="chip" data-cmd="about">about</button>
+        </p>
+        <div class="repl-out" id="out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="meet" aria-labelledby="meet-title">
+    <div class="section-rail">
+      <h2 class="section-cmd" id="meet-title"><span class="ps1" aria-hidden="true">$</span> next-meet</h2>
+      <p class="section-index" aria-hidden="true">01 / 04</p>
+    </div>
+    <div class="section-body">
+      <div class="meet">
+        <div class="meet-when">
+          <p class="meet-kicker">every month</p>
+          <p class="meet-day">2nd Saturday</p>
+          <p class="meet-time">15:00 IST</p>
+        </div>
+        <div class="meet-info">
+          <p class="meet-place">Room No. 3, Aerospace Engineering<br>IIT Madras, Chennai</p>
+          {{ with .Content }}
+          <div class="meet-status">{{ . }}</div>
+          {{ end }}
+          <p class="meet-links">
+            <a href="https://www.openstreetmap.org/?mlat=12.991898&amp;mlon=80.228289#map=19/12.991898/80.228289" target="_blank" rel="noopener">OpenStreetMap ↗</a>,
+            <a href="https://www.meetup.com/ilug-c/" target="_blank" rel="noopener">Meetup ↗</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="posts" aria-labelledby="posts-title">
+    <div class="section-rail">
+      <h2 class="section-cmd" id="posts-title"><span class="ps1" aria-hidden="true">$</span> ls -lt ~/posts | head -6</h2>
+      <p class="section-index" aria-hidden="true">02 / 04</p>
+    </div>
+    <div class="section-body">
+      {{- $posts := where site.RegularPages "Section" "posts" -}}
+      {{- $recent := first 6 ($posts.ByDate.Reverse) -}}
+      <ol class="post-rows">
+        {{- range $recent }}
+        <li class="post-row">
+          <a href="{{ .RelPermalink }}">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span class="title">{{ .Title }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ol>
+      <p class="more-link"><a href="{{ with site.GetPage "/posts" }}{{ .RelPermalink }}{{ else }}{{ "/posts/" | relURL }}{{ end }}">→ all ~/posts</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="channels" aria-labelledby="channels-title">
+    <div class="section-rail">
+      <h2 class="section-cmd" id="channels-title"><span class="ps1" aria-hidden="true">$</span> cat channels</h2>
+      <p class="section-index" aria-hidden="true">03 / 04</p>
+    </div>
+    <div class="section-body">
+      <ul class="channels">
+        <li class="channel">
+          <a href="https://web.libera.chat/?channel=#ilugc" target="_blank" rel="noopener">
+            <span class="ch-name">irc</span>
+            <span class="ch-val">#ilugc @ irc.libera.chat</span>
+            <span class="ch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="channel">
+          <a href="https://matrix.to/#/!ODpBuWezMvpKDJmDav:matrix.org" target="_blank" rel="noopener">
+            <span class="ch-name">matrix</span>
+            <span class="ch-val">#ilugc @ matrix.org</span>
+            <span class="ch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="channel">
+          <a href="https://www.freelists.org/list/ilugc" target="_blank" rel="noopener">
+            <span class="ch-name">mailing list</span>
+            <span class="ch-val">freelists.org/list/ilugc</span>
+            <span class="ch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="channel">
+          <a href="https://www.meetup.com/ilug-c/" target="_blank" rel="noopener">
+            <span class="ch-name">meetup</span>
+            <span class="ch-val">meetup.com/ilug-c</span>
+            <span class="ch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="channel">
+          <a href="https://github.com/ilugc" target="_blank" rel="noopener">
+            <span class="ch-name">github</span>
+            <span class="ch-val">github.com/ilugc</span>
+            <span class="ch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="channel">
+          <a href="{{ "index.xml" | relURL }}">
+            <span class="ch-name">rss</span>
+            <span class="ch-val">ilugc.in/index.xml</span>
+            <span class="ch-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="archive" aria-labelledby="archive-title">
+    <div class="section-rail">
+      <h2 class="section-cmd" id="archive-title"><span class="ps1" aria-hidden="true">$</span> tail archive.log</h2>
+      <p class="section-index" aria-hidden="true">04 / 04</p>
+    </div>
+    <div class="section-body">
+      <div class="archive-note">
+        <p>Posts from 2014 to 2026 were restored from the Internet Archive Wayback Machine. Some are still missing.</p>
+        <p>
+          Write new articles, recover old ones, or help shape this site.
+          <a href="{{ "/get-involved" | relURL }}">Get involved</a> or
+          <a href="https://github.com/ilugc/ilugc.in" target="_blank" rel="noopener">contribute on GitHub</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- $author := site.Params.defaultAuthor | default "ILUGC" -}}
+{{- with .Params.author -}}
+  {{- $author = . -}}
+{{- else -}}
+  {{- with .Params.params -}}
+    {{- with .author -}}{{- $author = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $author | string | strings.TrimSpace -}}

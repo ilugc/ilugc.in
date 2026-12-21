@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap page-wrap">
+  <header class="page-head">
+    <p class="cmdline"><span class="ps1" aria-hidden="true">$</span> ls ~/posts | grep {{ .LinkTitle | lower }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-sub">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }} tagged {{ .LinkTitle }}.</p>
+  </header>
+  {{- if .Pages }}
+  <div class="archive-list">
+    {{- range .Pages -}}
+      {{ partial "post-row.html" . }}
+    {{- end -}}
+  </div>
+  {{- else }}
+  <p class="empty-note">No posts with this term yet.</p>
+  {{- end }}
+</div>
+{{ end }}

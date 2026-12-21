@@ -1,24 +1,18 @@
 baseURL: https://ilugc.in/
-languageCode: en
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: false
 title: ILUGC
-theme: "hugo-narrow"
 
 hasCJKLanguage: true
 enableEmoji: true
 
-# Main Section Configuration (Optional)
-# If not configured, Hugo will automatically select the section with the most pages
-# This configuration affects functions such as recent articles on the homepage, search index, and archive pages
-mainSections: ["posts"]  # Multiple values can be configured, e.g. ["posts", "blog", "articles"]
+mainSections: ["posts"]
 
 permalinks:
   posts: /posts/:slug/
   projects: /projects/:slug/
   pages: /:slug/
 
-# pagination
 pagination:
   pagerSize: 6
   path: "page"
@@ -47,26 +41,16 @@ markup:
         subscript:
           enable: true
         superscript:
-          enable: true   
-      strikethrough: true 
+          enable: true
+      strikethrough: true
   highlight:
     codeFences: true
     guessSyntax: false
     lineNos: false
-    lineNumbersInTable: false # Set to false
+    lineNumbersInTable: false
     noClasses: false
-    style: github # No need to change
+    style: gruvbox
     tabWidth: 2
-
-outputs:
-  home: ["HTML", "RSS", "JSON", "WebAppManifest"]
-
-# Custom output formats
-outputFormats:
-  WebAppManifest:
-    mediaType: "application/manifest+json"
-    baseName: "site"
-    isPlainText: true
 
 module:
   hugoVersion:
